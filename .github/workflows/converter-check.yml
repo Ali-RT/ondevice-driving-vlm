@@ -1,0 +1,35 @@
+name: Converter check
+
+# Builds a tiny random Cosmos3Edge model and checks the converter and the MLX reference
+# against the official Transformers implementation. No model download.
+on:
+  push:
+    paths:
+      - "convert/**"
+      - ".github/workflows/converter-check.yml"
+  pull_request:
+    paths:
+      - "convert/**"
+  workflow_dispatch:
+
+jobs:
+  compare:
+    # MLX's CPU backend on Linux keeps this cheap; no Metal needed for the tiny model.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: convert/requirements.txt
+      - name: Install dependencies
+        working-directory: convert
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "mlx[cpu]" -r requirements.txt
+      - name: Compare with Transformers
+        working-directory: convert
+        run: python tests/compare_with_transformers.py

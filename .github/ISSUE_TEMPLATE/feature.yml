@@ -1,0 +1,20 @@
+name: Idea or feature
+description: Suggest an improvement to the model deployment, the app or the tools.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it helps
+      placeholder: Faster, more accurate heads-ups, easier setup, another device ...
+  - type: textarea
+    id: measure
+    attributes:
+      label: How we would know it worked
+      placeholder: A benchmark, replay scores, a test drive ...

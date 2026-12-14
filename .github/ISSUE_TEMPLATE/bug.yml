@@ -1,0 +1,30 @@
+name: Bug
+description: Something does not work (converter, build, app, tools).
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: Commands you ran, or what you tapped in the app.
+  - type: input
+    id: setup
+    attributes:
+      label: Setup
+      placeholder: "Mac model, macOS, Xcode, Python version; iPhone model and iOS"
+  - type: dropdown
+    id: selftest
+    attributes:
+      label: Does the in-app self-test pass?
+      options: ["Yes", "No", "Did not get that far"]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error output
+      render: text

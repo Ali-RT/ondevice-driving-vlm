@@ -1,0 +1,37 @@
+{
+  "_about": "Hand labels for the 15:38 and 15:42 drives of 2026-12-11, read off the newest frame of each look on a 2.5 s grid (video time, seconds). Each range [from, to] is inclusive and lists what is visible. ped: a person on or beside the road; cyclist; vehicle: a moving or stopped car in or near our path (lead, oncoming, crossing); parked: cars parked at the roadside; bus; cones: traffic cones or road works. A time with no entry shows nothing worth a heads-up (the phone was often pointing at the dashboard, the sky or a garage). 'false' lists answers judged false whatever the label says: the brief's known false heads-ups.",
+  "2026-12-11_15-38-54": {
+    "ranges": [
+      [80, 87.5, ["parked"]],
+      [95, 97.5, ["parked"]],
+      [110, 117.5, ["parked"]],
+      [120, 120, ["vehicle"]],
+      [122.5, 125, ["parked"]],
+      [127.5, 130, ["vehicle"]],
+      [132.5, 135, ["vehicle", "ped"]],
+      [137.5, 140, ["vehicle"]],
+      [147.5, 165, ["vehicle"]],
+      [172.5, 172.5, ["vehicle"]]
+    ],
+    "false": [[140, "cyclist"], [100, "vehicle"]]
+  },
+  "2026-12-11_15-42-18": {
+    "ranges": [
+      [5, 7.5, ["vehicle"]],
+      [12.5, 12.5, ["vehicle"]],
+      [32.5, 32.5, ["vehicle", "ped"]],
+      [35, 55, ["vehicle"]],
+      [57.5, 60, ["ped"]],
+      [65, 65, ["vehicle", "ped"]],
+      [80, 85, ["vehicle", "ped"]],
+      [87.5, 92.5, ["vehicle"]],
+      [95, 100, ["vehicle", "ped"]],
+      [102.5, 105, ["vehicle"]],
+      [107.5, 117.5, ["bus", "vehicle"]],
+      [120, 127.5, ["parked"]],
+      [130, 132.5, ["parked", "cones"]],
+      [135, 145, ["vehicle", "cones", "parked"]]
+    ],
+    "false": [[105, "bus"]]
+  }
+}

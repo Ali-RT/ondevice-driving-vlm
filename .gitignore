@@ -1,0 +1,35 @@
+# macOS
+.DS_Store
+
+# Model weights and checkpoints: publish them to Hugging Face, never to git
+convert/Alpamayo2-Edge-QA-MLX-q4/
+convert/*-MLX-*/
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+*.npz
+
+# Python
+convert/.venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Xcode: the project is generated from App/project.yml by xcodegen
+App/*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+build/
+*.ipa
+*.xcarchive
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Local scratch backups
+.drive-backup/
+drive-replays/

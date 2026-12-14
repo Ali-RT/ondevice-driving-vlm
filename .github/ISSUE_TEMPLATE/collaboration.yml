@@ -1,0 +1,28 @@
+name: Collaboration
+description: You would like to work on part of the project, or work together on it.
+labels: [collaboration]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - On-road speed and thermals
+        - Fewer image tokens (cropping)
+        - Language model on the Neural Engine
+        - Better heads-ups (labels, fine-tuning)
+        - Other devices
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: What you would like to do
+    validations:
+      required: true
+  - type: textarea
+    id: background
+    attributes:
+      label: Your background and the hardware you have
+      placeholder: For example iPhone 15 Pro, M3 Mac; Core ML, MLX, driving data ...
