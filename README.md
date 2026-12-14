@@ -67,8 +67,14 @@ flowchart LR
 
 ## Quick start
 
-1. **Convert** on an Apple Silicon Mac with Python 3.12 (coremltools has no build for
-   3.14 yet). Downloads 5 GB, writes the 2.1 GB checkpoint:
+1. **Get the model** (2.9 GB): download the ready-made files from Hugging Face,
+   [ali-rt/Alpamayo2-Edge-QA-MLX-q4](https://huggingface.co/ali-rt/Alpamayo2-Edge-QA-MLX-q4):
+   the 4-bit model, the Neural Engine vision model and the fine-tuned heads-up adapter.
+   ```bash
+   pip install -U huggingface_hub
+   hf download ali-rt/Alpamayo2-Edge-QA-MLX-q4 --local-dir Alpamayo2-Edge-QA-MLX-q4
+   ```
+   Or convert it yourself from NVIDIA's weights (Python 3.12, see [docs/setup.md](docs/setup.md)):
    ```bash
    cd convert && python3.12 -m venv .venv && source .venv/bin/activate
    pip install -r requirements-lock.txt     # the exact versions behind the results
@@ -77,17 +83,15 @@ flowchart LR
    ```
 2. **Build** the app: `brew install xcodegen`, then `cd App && xcodegen && open AlpamayoQA.xcodeproj`,
    set your signing team and run on an iPhone with 8 GB of memory.
-3. **Copy the model** to the phone: in Finder, drop the checkpoint folder onto the app as
-   `Model` (or publish it to Hugging Face and enter its id in Settings). See
-   [docs/publishing-models.md](docs/publishing-models.md).
+3. **Copy the model** to the phone: in Finder, open the iPhone, Files, and drop the
+   `Alpamayo2-Edge-QA-MLX-q4` folder onto the app, renamed `Model`.
 4. **Self-test**: Settings > Run self-test. "Passed" means the phone matches the Python
    reference token for token.
 5. **Drive**: mount the phone facing forward, pick a destination, start.
 
-Optional: the fine-tuned heads-ups need `headsup-adapter.safetensors` in the model folder.
-Without it the app uses the original model with the yes/no check. Train one from your own
-drives with `tools/drive-replay/finetune_headsup.py`, or use the published one (see
-[docs/publishing-models.md](docs/publishing-models.md)).
+The fine-tuned heads-ups (on by default) use `headsup-adapter.safetensors` from the model
+folder; without it the app uses the original model with the yes/no check. Train your own
+from recorded drives with `tools/drive-replay/finetune_headsup.py`.
 
 Full steps and troubleshooting: [docs/setup.md](docs/setup.md).
 
@@ -138,5 +142,5 @@ you would like to work on. Drive recordings are welcome as long as they are anon
 
 ## License
 
-Code: MIT (`LICENSE`); see `NOTICE.md`. Model weights are a derivative of NVIDIA's,
+Code: MIT (`LICENSE`); see `NOTICE.md`. Model files ([Hugging Face](https://huggingface.co/ali-rt/Alpamayo2-Edge-QA-MLX-q4)) are a derivative of NVIDIA's,
 released under the OpenMDW License 1.1: see [docs/architecture.md](docs/architecture.md#publishing).

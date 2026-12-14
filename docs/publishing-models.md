@@ -1,5 +1,8 @@
 # Publishing the model files
 
+The published files: [ali-rt/Alpamayo2-Edge-QA-MLX-q4](https://huggingface.co/ali-rt/Alpamayo2-Edge-QA-MLX-q4).
+The steps below are how they were made, to publish your own conversion or adapter.
+
 The code is in git; the model files are not (they are large, and they are a derivative of
 NVIDIA's weights, see [Publishing](architecture.md#publishing) for the license terms). To
 let someone else run the demo, publish them to Hugging Face. The app downloads a public

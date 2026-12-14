@@ -106,7 +106,7 @@ public struct AlpamayoSelfTestReport: Sendable {
 /// Scene question answering with a converted Alpamayo 2 Edge checkpoint.
 ///
 /// ```swift
-/// let engine = try await AlpamayoQAEngine.load(.huggingFace("yourname/Alpamayo2-Edge-QA-MLX-q4"))
+/// let engine = try await AlpamayoQAEngine.load(.huggingFace("ali-rt/Alpamayo2-Edge-QA-MLX-q4"))
 /// for try await event in engine.ask("What hazards are visible ahead?", images: [photo]) {
 ///     if case .text(let piece) = event { print(piece, terminator: "") }
 /// }
